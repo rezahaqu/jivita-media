@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="UTF-8">
+<title>JiVitA Media Repository</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background:#f4f7f2;
+margin:0;
+}
+
+.header{
+background:#5a8f54;
+color:white;
+text-align:center;
+padding:18px;
+font-size:28px;
+font-weight:bold;
+}
+
+.breadcrumb{
+width:1100px;
+margin:15px auto 0;
+font-size:14px;
+color:#666;
+}
+
+.breadcrumb span{
+cursor:pointer;
+color:#4d7a47;
+}
+
+.login{
+width:320px;
+margin:120px auto;
+background:white;
+padding:25px;
+border-radius:8px;
+box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+
+input{
+width:100%;
+padding:10px;
+margin-top:10px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+width:100%;
+padding:10px;
+margin-top:12px;
+background:#5a8f54;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+.container{
+width:1100px;
+margin:auto;
+margin-top:25px;
+}
+
+.section{
+margin-bottom:35px;
+}
+
+.section h3{
+color:#4d7a47;
+margin-bottom:15px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+gap:20px;
+}
+
+.tile{
+background:white;
+border-radius:10px;
+padding:25px 10px;
+text-align:center;
+cursor:pointer;
+box-shadow:0 2px 6px rgba(0,0,0,0.1);
+transition:0.2s;
+}
+
+.tile:hover{
+transform:translateY(-3px);
+background:#eef6ea;
+}
+
+.icon{
+font-size:42px;
+margin-bottom:8px;
+}
+
+.name{
+font-size:14px;
+}
+
+.back{
+margin-bottom:15px;
+cursor:pointer;
+color:#4d7a47;
+font-weight:bold;
+}
+
+/* AGREEMENT MODAL */
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+justify-content:center;
+align-items:center;
+}
+
+.modal-content{
+background:white;
+padding:30px;
+border-radius:10px;
+max-width:420px;
+text-align:center;
+box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+.modal-content button{
+margin-top:20px;
+}
+
+@media (max-width:768px){
+
+.container{
+width:95%;
+}
+
+.breadcrumb{
+width:95%;
+}
+
+.login{
+width:90%;
+margin:80px auto;
+}
+
+.header{
+font-size:22px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+JiVitA Media Repository
+</div>
+
+<div id="breadcrumb" class="breadcrumb" style="display:none">
+<span onclick="goHome()">Home</span>
+</div>
+
+<!-- LOGIN -->
+
+<div id="loginBox" class="login">
+
+<h3>Login</h3>
+
+<input id="user" placeholder="Username">
+<input id="pass" type="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+</div>
+
+<!-- AGREEMENT -->
+
+<div id="agreementModal" class="modal">
+
+<div class="modal-content">
+
+<h3>Internal Repository Notice</h3>
+
+<p>
+This repository contains internal JiVitA materials.<br><br>
+By continuing you agree not to share these files outside JiVitA / JHU.
+</p>
+
+<button onclick="acceptAgreement()">I Understand</button>
+
+</div>
+
+</div>
+
+<!-- MAIN PAGE -->
+
+<div id="repo" style="display:none">
+
+<div class="container">
+
+<!-- Study Photos -->
+
+<div class="section">
+
+<h3>Study Photos</h3>
+
+<div class="grid">
+
+<div class="tile" onclick="openFolder('DROPBOX_JIVITA1')"><div class="icon">📁</div><div class="name">JiVitA1</div></div>
+<div class="tile" onclick="openFolder('DROPBOX_JIVITA2')"><div class="icon">📁</div><div class="name">JiVitA2</div></div>
+<div class="tile" onclick="openFolder('DROPBOX_JIVITA3')"><div class="icon">📁</div><div class="name">JiVitA3</div></div>
+<div class="tile" onclick="openFolder('DROPBOX_JIVITA4')"><div class="icon">📁</div><div class="name">JiVitA4</div></div>
+<div class="tile" onclick="openFolder('DROPBOX_JIVITA5')"><div class="icon">📁</div><div class="name">JiVitA5</div></div>
+
+<div class="tile" onclick="openFolder('DROPBOX_MCARE2')"><div class="icon">📁</div><div class="name">mCare2</div></div>
+
+<div class="tile" onclick="openFolder('DROPBOX_JIVITA6')"><div class="icon">📁</div><div class="name">JiVitA6</div></div>
+<div class="tile" onclick="openFolder('DROPBOX_JIVITA7')"><div class="icon">📁</div><div class="name">JiVitA7</div></div>
+
+<div class="tile" onclick="openFolder('DROPBOX_TARGETBEP')"><div class="icon">📁</div><div class="name">Target BEP</div></div>
+
+<div class="tile" onclick="openFolder('DROPBOX_MINDR')"><div class="icon">📁</div><div class="name">MINDR</div></div>
+
+<div class="tile" onclick="openFolder('DROPBOX_VAMI2')"><div class="icon">📁</div><div class="name">VAMI2</div></div>
+
+<div class="tile" onclick="openFolder('DROPBOX_MEDHA')"><div class="icon">📁</div><div class="name">Medha</div></div>
+
+<div class="tile" onclick="openFolder('https://livejohnshopkins.sharepoint.com/:f:/r/sites/JiVitAShare/Shared%20Documents/Media/Official%20Study%20Pictures?csf=1&web=1&e=gckSES')">
+<div class="icon">🔒📁</div>
+<div class="name">Images with participant consent</div>
+</div>
+
+</div>
+
+</div>
+
+<!-- 25th Year -->
+
+<div class="section">
+
+<h3>25th Year Celebration</h3>
+
+<div class="grid">
+
+<div class="tile" onclick="openFolder('https://www.dropbox.com/scl/fo/kx5n2famvy82aryoq7s1o/ADH-PeG9v4XwW3sjq9j74Vg?rlkey=m28y7w5147bvd64ojl29n5h76&dl=0')">
+<div class="icon">📷</div>
+<div class="name">Dhaka Photos</div>
+</div>
+
+<div class="tile" onclick="openFolder('https://www.dropbox.com/scl/fo/1557acz6pkrkcnfv1tq6e/APP86h6FfIShnyFyXrdfobc?rlkey=u012zwo8z347ojjv2ag9v1i6e&dl=0')">
+<div class="icon">📷</div>
+<div class="name">Rangpur Photos</div>
+</div>
+
+<div class="tile" onclick="openPresentations()">
+<div class="icon">📊</div>
+<div class="name">Presentations</div>
+</div>
+
+</div>
+
+</div>
+
+<!-- Target BEP Dissemination -->
+
+<div class="section">
+
+<h3>Target BEP Dissemination</h3>
+
+<div class="grid">
+
+<div class="tile" onclick="openFolder('https://www.dropbox.com/scl/fo/36jkfcnte1qnmxwbia0f6/AL4dODgmqd3JmJOWpU5KJYE?rlkey=h90y49nlipvmtqm78ku82pc0l&dl=0')">
+<div class="icon">📷</div>
+<div class="name">Dhaka Photos</div>
+</div>
+
+<div class="tile" onclick="openFolder('DROPBOX_BEP_RANGPUR')">
+<div class="icon">📷</div>
+<div class="name">Rangpur Photos</div>
+</div>
+
+</div>
+
+</div>
+
+<!-- HAB -->
+
+<div class="section">
+
+<h3>Health Advisory Board Visit</h3>
+
+<div class="grid">
+
+<div class="tile" onclick="openFolder('https://www.dropbox.com/scl/fo/xoezj5vnrbm2gg1imvyru/AJmyywDqzJqMiAROhuPHx-k?rlkey=qjhw8fyhdj0zuf27j2j0916ci&dl=0')">
+<div class="icon">📷</div>
+<div class="name">Photos</div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- PRESENTATIONS PAGE -->
+
+<div id="presentationsPage" style="display:none">
+
+<div class="container">
+
+<div class="section">
+
+<div class="back" onclick="goHome()">⬅ Back</div>
+
+<h3>Presentations</h3>
+
+<div class="grid">
+
+<div class="tile" onclick="openFolder('https://www.dropbox.com/scl/fi/mqovqynz27glvo3pzyrji/West-K-JiVitA-at-25-1-Dec-2025.pptx?rlkey=qbtutyleursw8wlftd3wmoaeg&dl=0')"><div class="icon">👨‍⚕️</div><div class="name">Dr. Keith P West</div></div>
+
+<div class="tile" onclick="openFolder('https://www.dropbox.com/scl/fi/vhxhbigepaf06p4glrfkz/JiVitA-in-Pictures_Dr.-Parul-Christian.pptx?rlkey=4gwe3u08j1xoorqw8uw5t87kk&dl=0')"><div class="icon">👩‍⚕️</div><div class="name">Dr. Parul Christian</div></div>
+
+<div class="tile"><div class="icon">👨‍⚕️</div><div class="name">Dr. Rolf Klemm</div></div>
+
+<div class="tile" onclick="openFolder('https://www.dropbox.com/scl/fi/xisjt9z2vx0gca9nflu3n/JIVITA25_LABRIQUE.mp4?rlkey=24mfuuuuxe42de5weqi1thto8&dl=0')"><div class="icon">👨‍⚕️</div><div class="name">Dr. Alain B Labrique</div></div>
+
+<div class="tile" onclick="openFolder('https://www.dropbox.com/scl/fi/iilgu0gn0wlqq587rohtm/Looking-Forward_-Recent-and-Future-Trials_reduced_Dr-Daniel.pptx?rlkey=vvvcj4dwutlwuo9kxz4ws1lwg&dl=0')"><div class="icon">👨‍⚕️</div><div class="name">Dr. Daniel</div></div>
+
+<div class="tile" onclick="openFolder('https://www.dropbox.com/scl/fi/pidj4xf2oai6jimsleh3x/Testimonial_Dr-Hasmot_no-animation.pptx?rlkey=l68lprox0h83g5wibofdpbf51&dl=0')"><div class="icon">👨‍⚕️</div><div class="name">Dr. Hasmot Ali</div></div>
+
+<div class="tile" onclick="openFolder('https://www.dropbox.com/scl/fi/w1rv9kstbayao6h97twn7/Rezwanul-Haque.pptx?rlkey=fm7ux1rle1skcxbso6gl846uv&dl=0')"><div class="icon">👨‍💼</div><div class="name">Rezwanul Haque</div></div>
+
+<div class="tile" onclick="openFolder('https://www.dropbox.com/scl/fi/i7of1s0jp3japure343oc/FS-team-report_25-years-anniversery_Dhaka_-1st-December-2025.pptx?rlkey=eknp3qvnxmc4t88oe5y1wn4r9&dl=0')"><div class="icon">👥</div><div class="name">Field Supervisors</div></div>
+
+<div class="tile" onclick="openFolder('https://www.dropbox.com/scl/fi/bo6uoh18wd64esugeelmr/Book-Presentation-1-final-for-01-12-2025_Dr.-Halida.pptx?rlkey=r5794maamez0dzc729a87tpmu&dl=0')"><div class="icon">👩‍⚕️</div><div class="name">Dr. Halida Akher Hanum</div></div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function login(){
+
+var u=document.getElementById("user").value;
+var p=document.getElementById("pass").value;
+
+if(u=="jivita" && p=="media123"){
+
+document.getElementById("loginBox").style.display="none";
+document.getElementById("agreementModal").style.display="flex";
+
+}else{
+
+alert("Wrong username or password");
+
+}
+
+}
+
+function acceptAgreement(){
+
+document.getElementById("agreementModal").style.display="none";
+document.getElementById("repo").style.display="block";
+document.getElementById("breadcrumb").style.display="block";
+
+}
+
+function openFolder(link){
+window.open(link,"_blank","noopener,noreferrer");
+}
+
+function openPresentations(){
+
+document.getElementById("repo").style.display="none";
+document.getElementById("presentationsPage").style.display="block";
+
+document.getElementById("breadcrumb").innerHTML =
+'<span onclick="goHome()">Home</span> > Presentations';
+
+}
+
+function goHome(){
+
+document.getElementById("presentationsPage").style.display="none";
+document.getElementById("repo").style.display="block";
+
+document.getElementById("breadcrumb").innerHTML =
+'<span onclick="goHome()">Home</span>';
+
+}
+
+</script>
+
+</body>
+</html>
